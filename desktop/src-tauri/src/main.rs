@@ -59,6 +59,13 @@ fn start_server(app: &AppHandle) -> Result<String, String> {
 }
 
 fn main() {
+    // NVIDIA unter Wayland: ohne diese Variable bricht WebKitGTK mit «Error 71 (Protokollfehler)» ab.
+    // Andere Treiber beachten sie nicht. Ein selbst gesetzter Wert bleibt.
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("__NV_DISABLE_EXPLICIT_SYNC").is_none() {
+        std::env::set_var("__NV_DISABLE_EXPLICIT_SYNC", "1");
+    }
+
     let app = tauri::Builder::default()
         .manage(Server(Mutex::new(None)))
         .on_page_load(|_webview, payload| {

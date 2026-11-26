@@ -49,7 +49,7 @@ Warnungen, aber keine Fehler. Sie brechen den Job nicht ab.
 
 ## Desktop-App
 
-Die macOS-App liegt in `desktop/` (Tauri-Hülle plus gebündelter Server), Bauen mit `desktop/build.sh`. Der Aufbau
+Die Desktop-App (macOS, Linux) liegt in `desktop/` (Tauri-Hülle plus gebündelter Server), Bauen mit `desktop/build.sh`. Der Aufbau
 und die Fallstricke stehen in `desktop/README.md`. Der Server der App ist `procurator.desktop` (freier Port,
 Startmeldung auf der ersten Zeile, Ende mit dem Standardeingang). Im gebündelten Programm liegen Oberfläche,
 Hilfe und Lizenzangaben neben dem Code (`pc-server.spec`).

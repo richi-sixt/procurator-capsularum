@@ -1,4 +1,4 @@
-# Desktop-App (macOS)
+# Desktop-App (macOS und Linux)
 
 Procurator Capsularum als App mit eigenem Fenster, ohne Terminal und ohne Browser. Die Hülle ist
 [Tauri](https://tauri.app/) (Rust, `src-tauri/`). Sie startet den Server als mitgeliefertes Programm
@@ -7,16 +7,39 @@ eigenen Rechner, der Server hört nur auf `127.0.0.1`.
 
 ## Bauen
 
-Voraussetzungen: `uv`, Node.js, [Rust](https://rustup.rs) und die Xcode-Kommandozeilenwerkzeuge.
+Voraussetzungen: `uv`, Node.js und [Rust](https://rustup.rs), dazu je nach System:
+
+- **macOS:** Xcode-Kommandozeilenwerkzeuge
+- **Arch/Omarchy:** `base-devel`, `webkit2gtk-4.1`, `gtk3`, `librsvg`, `openssl`
+- **Andere Linux-Systeme:** die [Voraussetzungen von Tauri](https://tauri.app/start/prerequisites/) (ungetestet)
+
+Das Skript baut immer nur für das System, auf dem es läuft. Für beide Systeme führt man es auf beiden aus.
 
 ```bash
 desktop/build.sh
 ```
 
-Das Skript baut die Oberfläche, bündelt den Server und baut die App. Ergebnis:
+Das Skript baut die Oberfläche, bündelt den Server und baut die App. Ergebnis unter macOS:
 `desktop/src-tauri/target/release/bundle/macos/Procurator Capsularum.app`. Mit `BUNDLES=app,dmg` entsteht
 zusätzlich ein Installationsabbild (ungetestet). Die App ist **nicht signiert und nicht beglaubigt**. Eine selbst
 gebaute App öffnet sich normal. Eine heruntergeladene blockiert macOS zuerst (Rechtsklick, «Öffnen»).
+
+### Linux
+
+Unter Linux entsteht ein `.deb` in `desktop/src-tauri/target/release/bundle/deb/`. Gibt es `makepkg` (Arch),
+verpackt das Skript denselben Inhalt zusätzlich als Arch-Paket (`linux/PKGBUILD`) und nennt am Ende den
+Befehl zum Installieren:
+
+```bash
+sudo pacman -U desktop/build/pkg/procurator-capsularum-*.pkg.tar.zst
+```
+
+Danach steht die App im App-Launcher. Entfernen: `sudo pacman -R procurator-capsularum`.
+
+Unter NVIDIA mit Wayland setzt die Hülle `__NV_DISABLE_EXPLICIT_SYNC=1`, sonst bricht das Fenster mit
+`Error 71 (Protokollfehler)` ab.
+
+### macOS
 
 **Virenscanner:** Manche Echtzeitschutz-Programme blockieren die frisch übersetzten Build-Skripte von Cargo. Typisch
 ist `Failed to clean up … Operation not permitted (os error 1)` bei `proc-macro2`. Hilft eine Ausnahme nicht, baut

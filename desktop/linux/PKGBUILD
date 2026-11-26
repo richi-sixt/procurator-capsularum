@@ -1,0 +1,16 @@
+# Verpackt die von Tauri gebauten Dateien als Arch-Paket. Nicht direkt aufrufen, das macht desktop/build.sh.
+pkgname=procurator-capsularum
+pkgver="${PC_VERSION:-0}"
+pkgrel=1
+pkgdesc="Dateien umbenennen, verschieben und konvertieren (Desktop-App)"
+arch=('x86_64')
+url="https://github.com/richi-sixt/procurator-capsularum"
+license=('AGPL-3.0-or-later')
+depends=('webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme' 'xdg-utils')
+optdepends=('unarchiver: CBR nach CBZ' 'ollama: lokale KI-Vorschläge')
+options=('!strip' '!debug')  # strip kann den gebündelten Server (PyInstaller) beschädigen
+
+package() {
+  cp -r --no-preserve=ownership "$PC_DATA/usr" "$pkgdir/"
+  install -Dm644 "$PC_LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
